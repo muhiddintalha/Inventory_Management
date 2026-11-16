@@ -1,45 +1,193 @@
-# Stok Yönetim Sistemi (Inventory Management System)
+<p align="center">
+  <img src="docs/banner.svg" alt="Depo Kontrol Merkezi - Stok Yönetim Sistemi" width="100%">
+</p>
 
-.NET Programlama - I (BGT331 / BST301) dersi proje ödevi. C# ve Windows Forms ile geliştirilen, ürün kayıtlarını ve stok giriş/çıkışlarını yöneten bir masaüstü uygulamasıdır.
+<p align="center">
+  <img src="https://img.shields.io/badge/C%23-Windows_Forms-F5A524?style=for-the-badge&labelColor=171A1F" alt="C# Windows Forms">
+  <img src="https://img.shields.io/badge/.NET_Framework-4.8-F5A524?style=for-the-badge&labelColor=171A1F" alt=".NET Framework 4.8">
+  <img src="https://img.shields.io/badge/Aray%C3%BCz-GDI%2B_ile_%C3%B6zel_%C3%A7izim-F5A524?style=for-the-badge&labelColor=171A1F" alt="Arayüz: GDI+ ile özel çizim">
+  <img src="https://img.shields.io/badge/Harici_k%C3%BCt%C3%BCphane-yok-5BE3A8?style=for-the-badge&labelColor=171A1F" alt="Harici kütüphane yok">
+</p>
 
-## Amaç ve temel özellikler
+<p align="center">
+  <b>Ürünleri raflarda gör, stok giriş ve çıkışlarını tek ekrandan yönet.</b><br>
+  .NET Programlama - I (BGT331) dersi proje ödevi · C# ve Windows Forms ile geliştirilmiş masaüstü stok yönetim uygulaması
+</p>
 
-- Ürün ekleme, listeleme, güncelleme ve silme (ürün kodu benzersizdir)
-- Stok girişi ve stok çıkışı; mevcut stoktan fazla çıkışa izin verilmez
-- Ürün adına/koduna göre arama, kategoriye göre filtreleme
-- Kritik stok seviyesinin altındaki ürünlerin ayrıca görüntülenmesi
-- Ana ekranda güncel kayıtlardan hesaplanan özet: toplam ürün, toplam stok, kritik ürün sayısı
-- Stok hareketleri geçmişi: yapılan tüm giriş ve çıkışların listesi
-- Veriler uygulama çalıştığı sürece bellekte (`List<T>`) tutulur; veritabanı veya dosya kullanılmaz
+<p align="center">
+  <a href="#ekranlar">Ekranlar</a> ·
+  <a href="#özellikler">Özellikler</a> ·
+  <a href="#nesne-tabanlı-tasarım">Nesne tabanlı tasarım</a> ·
+  <a href="#kurulum-ve-çalıştırma">Kurulum</a> ·
+  <a href="#klasör-yapısı">Klasör yapısı</a>
+</p>
 
-## Arayüz
+<p align="center"><img src="docs/divider.svg" alt="" width="100%"></p>
 
-Arayüz, harici bir kütüphane kullanılmadan GDI+ ile çizilen özel kontrollerden oluşur:
+## Ekranlar
 
-- **Raf haritası:** her ürün bir kasa olarak gösterilir, doluluk stok miktarını yansıtır; kritik seviyenin altındaki kasalar uyarı şeridiyle yanıp söner
-- **Özet kartları ve halka grafik:** değerler güncel kayıtlardan hesaplanır ve animasyonla güncellenir
-- **Stok paneli:** işlem öncesinde yeni stok miktarını önizler; hatalı işlemde uyarı verir
-- **Bildirimler ve onay pencereleri:** işlem sonuçları ekranın köşesinde, silme onayı temaya uygun pencerede gösterilir
+<p align="center">
+  <img src="docs/screenshots/ana-ekran.png" alt="Ana ekran: özet kartları, kategori dağılımı, raf haritası, stok paneli ve son hareketler" width="100%">
+</p>
 
-## Kullanılan teknoloji ve geliştirme ortamı
+<p align="center"><i>Ana ekran: her kasa bir ürün, doluluk stok miktarını gösterir. Kritik seviyenin altındaki kasalar uyarı şeridiyle yanıp söner.</i></p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/urunler.png" alt="Ürünler ekranı: arama, kategori filtresi, ürün tablosu ve ürün formu"></td>
+    <td width="50%"><img src="docs/screenshots/silme-onayi.png" alt="Silme onayı penceresi"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Ürünler</b><br>Arama, kategori ve kritik stok filtresi; tabloda seviye çubuğu ve durum rozeti</td>
+    <td align="center"><b>Silme onayı</b><br>Geri alınamayan işlemlerde arka plan kararır ve onay istenir</td>
+  </tr>
+</table>
+
+## Özellikler
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Ürün yönetimi</h3>
+      <ul>
+        <li>Ürün ekleme, listeleme, güncelleme ve silme</li>
+        <li>Benzersiz ürün kodu; tekrar eden kod reddedilir</li>
+        <li>Standart ve son kullanma tarihli ürün tipleri</li>
+        <li>Boş alan, geçersiz fiyat ve tarih için anlık doğrulama</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Stok işlemleri</h3>
+      <ul>
+        <li>Stok girişi ve stok çıkışı</li>
+        <li>İşlemden önce yeni miktarın önizlemesi (ör. <code>6 → 21</code>)</li>
+        <li>Mevcut stoktan fazla çıkış engellenir; stok negatife düşmez</li>
+        <li>Tüm hareketlerin tarihli geçmişi</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Arama ve takip</h3>
+      <ul>
+        <li>Ürün adı veya koduna göre arama (Türkçe harf duyarlı)</li>
+        <li>Kategoriye göre filtreleme</li>
+        <li>Kritik seviyenin altındaki ürünler için ayrı görünüm</li>
+        <li>Menüde güncel kritik ürün sayısı</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Ana ekran özeti</h3>
+      <ul>
+        <li>Toplam ürün, toplam stok ve kritik ürün sayısı</li>
+        <li>Kategorilere göre stok dağılımı grafiği</li>
+        <li>Raf haritası ve son hareketler</li>
+        <li>Değerler sabit değildir; her işlemde güncel kayıtlardan hesaplanır</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+Veriler uygulama çalıştığı sürece bellekte (`List<T>`) tutulur; veritabanı veya dosya kullanılmaz. Uygulama örnek ürünlerle açılır.
+
+## Tasarım
+
+Arayüzde hazır bir tema kütüphanesi kullanılmadı; bütün görünüm standart Windows Forms kontrollerinden türetilen sınıflarla ve GDI+ çizimiyle oluşturuldu.
+
+| Öğe | Nasıl yapıldı |
+|---|---|
+| Raf haritası | `ShelfMap` kontrolü kasaları kendisi çizer; doluluk animasyonla değişir, kritik kasalar zamanlayıcıyla yanıp söner |
+| Özet kartları ve grafik | `KpiCard` sayıları sayarak günceller; `DonutChart` halkayı dönerek açar |
+| Tablo | `DataGridView` üzerinde `CellPainting` olayıyla seviye çubuğu ve durum rozeti |
+| Butonlar ve girişler | `Button`, `ComboBox`, `CheckBox`, `NumericUpDown` sınıflarından türetilmiş temalı kontroller |
+| Bildirim ve onay | İşlem sonuçları köşede kayan bildirimle, silme onayı arka planı karartan pencereyle gösterilir |
+| Pencere | Kenarlıksız form; başlık çubuğu, taşıma ve boyutlandırma kodla yazıldı. Yüksek çözünürlüklü ekranlar için ölçekleme desteklenir |
+
+## Nesne tabanlı tasarım
+
+| İlke | Projedeki karşılığı |
+|---|---|
+| **Kapsülleme** | `Product` alanları `private`; değerler doğrulama yapan property'lerle değişir. `Quantity` dışarıdan atanamaz, yalnızca `AddStock` / `RemoveStock` ile değişir. `InventoryManager` listelerini dışarıya salt okunur verir. |
+| **Kalıtım** | `Product` → `StandardProduct`, `PerishableProduct` · `StockTransaction` → `StockInTransaction`, `StockOutTransaction` |
+| **Çok biçimlilik** | `GetStatus()` ve `CalculateStockValue()` alt sınıfta `override` edilir. `InventoryManager.ProcessTransaction`, hareketin türünü bilmeden `transaction.Apply(product)` çağırır; giriş artırır, çıkış azaltır. |
+| **Soyutlama** | `Product` ve `StockTransaction` abstract sınıflardır. Formlar somut sınıfı değil `IInventoryService` arayüzünü tanır; arama `ISearchable` üzerinden yapılır. |
+
+```mermaid
+classDiagram
+    direction LR
+
+    class ISearchable {
+        <<interface>>
+        +Matches(keyword) bool
+    }
+    class IInventoryService {
+        <<interface>>
+        +AddProduct(product)
+        +UpdateProduct(code, values)
+        +DeleteProduct(code)
+        +StockIn(code, quantity)
+        +StockOut(code, quantity)
+        +SearchProducts(keyword, category, onlyCritical)
+        +GetSummary() InventorySummary
+    }
+    class Product {
+        <<abstract>>
+        -string code
+        -int quantity
+        +AddStock(amount)
+        +RemoveStock(amount)
+        +GetStatus() StockStatus
+        +CalculateStockValue() decimal
+        +GetDetailText() string*
+    }
+    class StandardProduct
+    class PerishableProduct {
+        +DateTime ExpiryDate
+        +GetStatus() StockStatus
+        +CalculateStockValue() decimal
+    }
+    class StockTransaction {
+        <<abstract>>
+        +Apply(product)
+        #ChangeStock(product)*
+    }
+    class StockInTransaction
+    class StockOutTransaction
+    class InventoryManager {
+        -List~Product~ products
+        -List~StockTransaction~ transactions
+        +ProcessTransaction(transaction)
+    }
+
+    ISearchable <|.. Product
+    ISearchable <|.. StockTransaction
+    Product <|-- StandardProduct
+    Product <|-- PerishableProduct
+    StockTransaction <|-- StockInTransaction
+    StockTransaction <|-- StockOutTransaction
+    IInventoryService <|.. InventoryManager
+    InventoryManager o-- Product
+    InventoryManager o-- StockTransaction
+    StockTransaction ..> Product : Apply
+```
+
+Hata yönetimi için uygulamaya özgü istisnalar kullanılır: `ValidationException`, `DuplicateProductCodeException`, `InsufficientStockException`, `ProductNotFoundException`. Formlar bu hataları `try-catch` ile yakalayıp kullanıcıya anlaşılır bir mesaj gösterir; uygulama kapanmaz.
+
+## Kurulum ve çalıştırma
+
+1. Depoyu bilgisayarınıza indirin veya klonlayın.
+2. `InventoryManagement.sln` dosyasını Visual Studio ile açın.
+3. **Build > Build Solution** (Ctrl+Shift+B) ile derleyin.
+4. **F5** ile çalıştırın.
+
+Gereksinim: Visual Studio'da ".NET masaüstü geliştirme" iş yükü ve .NET Framework 4.8 geliştirici paketi. NuGet paketi veya ek kurulum gerekmez.
 
 | Bileşen | Sürüm |
 |---|---|
 | Dil | C# |
 | Çatı | .NET Framework 4.8 |
 | Arayüz | Windows Forms (WinForms) |
-| Geliştirme ortamı | Visual Studio 2022 |
-
-Harici kütüphane veya NuGet paketi kullanılmamıştır.
-
-## Projeyi açma ve çalıştırma
-
-1. Depoyu bilgisayarınıza indirin veya klonlayın.
-2. `InventoryManagement.sln` dosyasını Visual Studio ile açın.
-3. Üst menüden **Build > Build Solution** (Ctrl+Shift+B) ile derleyin.
-4. **F5** ile çalıştırın. Uygulama örnek ürünlerle açılır.
-
-Gereksinim: Visual Studio'da ".NET masaüstü geliştirme" iş yükü ve .NET Framework 4.8 geliştirici paketi.
+| Geliştirme ortamı | Visual Studio |
 
 ## Klasör yapısı
 
@@ -59,23 +207,16 @@ InventoryManagement/
     ├── Animator.cs       Animasyon sürücüsü
     ├── Controls/         Özel kontroller (buton, tablo, raf haritası, grafik, bildirim ...)
     └── Pages/            Ekranlar (ana ekran, ürünler, stok hareketleri) ve paneller
+docs/
+└── screenshots/          Ekran görüntüleri
 ```
 
-## Nesne tabanlı tasarım
-
-| İlke | Projedeki karşılığı |
-|---|---|
-| Kapsülleme | `Product` alanları `private`; değerler doğrulama yapan property'lerle değişir. `Quantity` dışarıdan atanamaz, yalnızca `AddStock` / `RemoveStock` ile değişir. |
-| Kalıtım | `Product` → `StandardProduct`, `PerishableProduct`; `StockTransaction` → `StockInTransaction`, `StockOutTransaction` |
-| Çok biçimlilik | `GetStatus()`, `CalculateStockValue()`, `GetDetailText()` ve `ChangeStock()` alt sınıflarda `override` edilir; `InventoryManager.ProcessTransaction` hareketin türünü bilmeden `Apply` çağırır. |
-| Soyutlama | `Product` ve `StockTransaction` abstract sınıflardır; `IInventoryService` ve `ISearchable` arayüzleri kullanılır. |
-
-## Ekran görüntüleri
-
-Ekran görüntüleri `docs/screenshots/` klasöründe ve proje raporunda yer alacaktır.
+<p align="center"><img src="docs/divider.svg" alt="" width="100%"></p>
 
 ## Öğrenci
 
-- **Ad Soyad:** Muhiddin Talha Yılmaz
-- **Okul No:** 24083002
-- **Ders:** .NET Programlama - I (BGT331)
+| | |
+|---|---|
+| **Ad Soyad** | Muhiddin Talha Yılmaz |
+| **Okul No** | 24083002 |
+| **Ders** | .NET Programlama - I (BGT331) |
