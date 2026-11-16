@@ -366,7 +366,7 @@ namespace InventoryManagement.Forms
 
         private void OnNavProductsClick(object sender, EventArgs e)
         {
-            _productsPage.SetCriticalFilter(false);
+            _productsPage.ResetFilters(false);
             ShowPage(_productsPage, _navProducts);
         }
 
@@ -378,13 +378,13 @@ namespace InventoryManagement.Forms
         private void OnNavCriticalClick(object sender, EventArgs e)
         {
             // Kritik stok görünümü, Ürünler ekranının filtrelenmiş halidir.
-            _productsPage.SetCriticalFilter(true);
+            _productsPage.ResetFilters(true);
             ShowPage(_productsPage, _navCritical);
         }
 
         private void OnNewProductRequested(object sender, EventArgs e)
         {
-            _productsPage.SetCriticalFilter(false);
+            _productsPage.ResetFilters(false);
             ShowPage(_productsPage, _navProducts);
             _productsPage.BeginNewProduct();
         }

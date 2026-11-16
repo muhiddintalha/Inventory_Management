@@ -126,10 +126,20 @@ namespace InventoryManagement.UI.Pages
 
         // ---------------------------------------------------------------- Dışarıdan kullanılan metotlar
 
-        /// <summary>Kritik stok filtresini açar veya kapatır (soldaki menüden gelir).</summary>
-        public void SetCriticalFilter(bool onlyCritical)
+        /// <summary>
+        /// Soldaki menüden gelindiğinde filtreleri sıfırlar: arama metni ve kategori temizlenir,
+        /// kritik stok filtresi istenen duruma getirilir. Böylece önceki aramadan kalan metin
+        /// yeni görünümü boş bırakmaz.
+        /// </summary>
+        public void ResetFilters(bool onlyCritical)
         {
+            _refreshing = true;
+            _txtSearch.Text = string.Empty;
+            _cmbCategory.SelectedIndex = 0;
             _chkCritical.Checked = onlyCritical;
+            _refreshing = false;
+
+            RefreshGrid(null);
         }
 
         /// <summary>Formu yeni ürün girişi için hazırlar.</summary>
