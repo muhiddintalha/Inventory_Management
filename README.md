@@ -3,10 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/C%23-Windows_Forms-F5A524?style=for-the-badge&labelColor=171A1F" alt="C# Windows Forms">
-  <img src="https://img.shields.io/badge/.NET_Framework-4.8-F5A524?style=for-the-badge&labelColor=171A1F" alt=".NET Framework 4.8">
-  <img src="https://img.shields.io/badge/Aray%C3%BCz-GDI%2B_ile_%C3%B6zel_%C3%A7izim-F5A524?style=for-the-badge&labelColor=171A1F" alt="Arayüz: GDI+ ile özel çizim">
-  <img src="https://img.shields.io/badge/Harici_k%C3%BCt%C3%BCphane-yok-5BE3A8?style=for-the-badge&labelColor=171A1F" alt="Harici kütüphane yok">
+  <img src="docs/badges.svg" alt="C# Windows Forms · .NET Framework 4.8 · GDI+ ile özel çizim · harici kütüphane yok">
 </p>
 
 <p align="center">
@@ -42,6 +39,45 @@
     <td align="center"><b>Silme onayı</b><br>Geri alınamayan işlemlerde arka plan kararır ve onay istenir</td>
   </tr>
 </table>
+
+### İşlemler
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/03-urun-eklendi.png" alt="Yeni ürün eklendi"></td>
+    <td width="50%"><img src="docs/screenshots/06-arama.png" alt="Ürün arama"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Ürün ekleme</b><br>Yeni ürün 0 stokla eklenir, başarı bildirimi gösterilir</td>
+    <td align="center"><b>Arama</b><br>Ad veya koda göre, Türkçe harf duyarlı arama</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/08-stok-girisi.png" alt="Stok girişi"></td>
+    <td><img src="docs/screenshots/10-yetersiz-stok.png" alt="Yetersiz stok hatası"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Stok girişi</b><br>Özet kartları, raf haritası ve son hareketler anında güncellenir</td>
+    <td align="center"><b>Yetersiz stok</b><br>Mevcut stoktan fazla çıkış engellenir, uygulama kapanmaz</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/07-kritik-stok.png" alt="Kritik stok görünümü"></td>
+    <td><img src="docs/screenshots/11-stok-hareketleri.png" alt="Stok hareketleri"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Kritik stok</b><br>Kritik seviyenin altındaki ürünler tek tıkla</td>
+    <td align="center"><b>Stok hareketleri</b><br>Tüm giriş ve çıkışlar, işlem öncesi ve sonrası stokla</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="docs/screenshots/04-dogrulama-hatasi.png" alt="Doğrulama hatası" width="240"></td>
+    <td width="33%" align="center"><img src="docs/screenshots/05-urun-guncellendi.png" alt="Ürün güncellendi" width="240"></td>
+    <td width="34%" valign="middle"><b>Doğrulama ve güncelleme</b><br><br>Geçersiz fiyat girildiğinde kayıt yapılmaz ve form üzerinde açıklayıcı bir hata mesajı gösterilir. Seçilen ürünün bilgileri aynı formdan güncellenir; ürün kodu ve tipi kayıttan sonra değiştirilemez.</td>
+  </tr>
+</table>
+
+Tüm ekran görüntüleri `docs/screenshots/` klasöründe, açıklamalarıyla birlikte proje raporunda (`docs/Proje_Raporu.pdf`) yer alır.
 
 ## Özellikler
 
@@ -171,7 +207,7 @@ classDiagram
     StockTransaction ..> Product : Apply
 ```
 
-Hata yönetimi için uygulamaya özgü istisnalar kullanılır: `ValidationException`, `DuplicateProductCodeException`, `InsufficientStockException`, `ProductNotFoundException`. Formlar bu hataları `try-catch` ile yakalayıp kullanıcıya anlaşılır bir mesaj gösterir; uygulama kapanmaz.
+Hata yönetimi için uygulamaya özgü istisnalar kullanılır: `ValidationException`, `DuplicateProductCodeException`, `InsufficientStockException`, `ProductNotFoundException`. Formlar bu hataları `try-catch` ile yakalayıp kullanıcıya anlaşılır bir mesaj gösterir; uygulama kapanmaz. Stok çıkışı kontrolünün Visual Studio hata ayıklayıcısıyla (kesme noktası, Yereller ve İzle pencereleri) incelenmesi raporun 8. bölümünde anlatılmıştır.
 
 ## Kurulum ve çalıştırma
 
@@ -220,3 +256,5 @@ docs/
 | **Ad Soyad** | Muhiddin Talha Yılmaz |
 | **Okul No** | 24083002 |
 | **Ders** | .NET Programlama - I (BGT331) |
+| **Proje raporu** | [docs/Proje_Raporu.pdf](docs/Proje_Raporu.pdf) |
+| **GitHub** | https://github.com/muhiddintalha/24083002_MuhiddinTalhaYilmaz_InventoryManagement |
