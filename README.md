@@ -211,6 +211,12 @@ Hata yönetimi için uygulamaya özgü istisnalar kullanılır: `ValidationExcep
 
 ## Kurulum ve çalıştırma
 
+### Hazır uygulamayı çalıştırma
+
+Derlenmiş uygulama [`02_Application`](02_Application) klasöründedir. `InventoryManagement.exe` dosyasını `InventoryManagement.exe.config` ile aynı klasörde tutup çift tıklayarak çalıştırabilirsiniz. Windows 10 ve 11'de yüklü gelen .NET Framework 4.8 dışında kurulum gerekmez.
+
+### Kaynak koddan derleme
+
 1. Depoyu bilgisayarınıza indirin veya klonlayın.
 2. `InventoryManagement.sln` dosyasını Visual Studio ile açın.
 3. **Build > Build Solution** (Ctrl+Shift+B) ile derleyin.
@@ -229,6 +235,7 @@ Gereksinim: Visual Studio'da ".NET masaüstü geliştirme" iş yükü ve .NET Fr
 
 ```
 InventoryManagement.sln
+02_Application/           Derlenmiş uygulama (InventoryManagement.exe)
 InventoryManagement/
 ├── Program.cs            Uygulamanın giriş noktası
 ├── Models/               Ürün ve stok hareketi sınıfları
